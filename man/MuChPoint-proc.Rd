@@ -4,7 +4,14 @@
 \alias{MuChPoint}
 \title{MuChPoint fitting procedure}
 \usage{
-MuChPoint(Y, Lmax = nrow(Y)/2, N = NULL, cores = 1, verbose = TRUE)
+MuChPoint(
+  Y,
+  Lmax = nrow(Y)/2,
+  N = NULL,
+  cores = 1,
+  verbose = TRUE,
+  cumsum = TRUE
+)
 }
 \arguments{
 \item{Y}{symmetric matrix of observations.}
@@ -21,13 +28,17 @@ By default, \code{NULL}.}
 By default, 1.}
 
 \item{verbose}{logical. To display the progression bars. By default TRUE.}
+
+\item{cumsum}{logical. If TRUE, the matrix Cn[n1,n2] is computed with
+\code{\link{Compute_Cn1n2_cumsum}} (cumulative sums, O(n^3)), otherwise with
+\code{\link{Compute_Cn1n2}} (O(n^4)). Both give the same result. By default TRUE.}
 }
 \description{
 Produce a block-wise estimation of a symmetric matrix.
 }
 \examples{
 require(MuChPoint)
-mu=c(rep(c(rep(1,25),rep(0,25)),3))\%*\%t(rep(c(rep(0,25),rep(1,25)),3))
+mu=c(rep(c(rep(1,25),rep(0,25)),300))\%*\%t(rep(c(rep(0,25),rep(1,25)),300))
 Y=matrix(rnorm(150^2,0,5),150)+mu+t(mu)
 Y=as.matrix(Matrix::forceSymmetric(Y))
 res=MuChPoint(Y)

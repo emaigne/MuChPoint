@@ -21,9 +21,21 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// Compute_Cn1n2_cumsum
+NumericMatrix Compute_Cn1n2_cumsum(NumericMatrix x);
+RcppExport SEXP _MuChPoint_Compute_Cn1n2_cumsum(SEXP xSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type x(xSEXP);
+    rcpp_result_gen = Rcpp::wrap(Compute_Cn1n2_cumsum(x));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
     {"_MuChPoint_Compute_Cn1n2", (DL_FUNC) &_MuChPoint_Compute_Cn1n2, 1},
+    {"_MuChPoint_Compute_Cn1n2_cumsum", (DL_FUNC) &_MuChPoint_Compute_Cn1n2_cumsum, 1},
     {NULL, NULL, 0}
 };
 

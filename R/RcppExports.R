@@ -12,3 +12,18 @@ Compute_Cn1n2 <- function(x) {
     .Call('_MuChPoint_Compute_Cn1n2', PACKAGE = 'MuChPoint', x)
 }
 
+#' Compute the Delta of the dynamic programming (cumulative sums)
+#'
+#' Same result as \code{\link{Compute_Cn1n2}}, but in O(n^3) instead of
+#' O(n^4): for a given \code{n1}, the row sums of \code{x[, n1:n2]} are updated
+#' when \code{n2} increases instead of being recomputed from \code{n1}. The
+#' additions are made in the same order as in \code{Compute_Cn1n2}, so the
+#' result is identical, not only close.
+#'
+#' @param x the matrix of rank
+#' @export Compute_Cn1n2_cumsum
+#' @rdname Compute_Cn1n2_cumsum
+Compute_Cn1n2_cumsum <- function(x) {
+    .Call('_MuChPoint_Compute_Cn1n2_cumsum', PACKAGE = 'MuChPoint', x)
+}
+

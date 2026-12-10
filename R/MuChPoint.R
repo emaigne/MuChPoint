@@ -12,6 +12,9 @@
 ##'  the parallelization is impossible.
 ##' By default, 1.
 ##' @param verbose logical. To display the progression bars. By default TRUE.
+##' @param cumsum logical. If TRUE, the matrix Cn[n1,n2] is computed with
+##' \code{\link{Compute_Cn1n2_cumsum}} (cumulative sums, O(n^3)), otherwise with
+##' \code{\link{Compute_Cn1n2}} (O(n^4)). Both give the same result. By default TRUE.
 ##'
 ##' @references Article: BRAULT V., OUADAH S., SANSONNET L. and LEVY-LEDUC C. Nonparametric
 ##' homogeneity tests and multiple change-point estimation for analyzing large Hi-C data matrices.
@@ -21,7 +24,7 @@
 ##'
 ##' @examples
 ##' require(MuChPoint)
-##' mu=c(rep(c(rep(1,25),rep(0,25)),3))%*%t(rep(c(rep(0,25),rep(1,25)),3))
+##' mu=c(rep(c(rep(1,25),rep(0,25)),300))%*%t(rep(c(rep(0,25),rep(1,25)),300))
 ##' Y=matrix(rnorm(150^2,0,5),150)+mu+t(mu)
 ##' Y=as.matrix(Matrix::forceSymmetric(Y))
 ##' res=MuChPoint(Y)
@@ -31,7 +34,7 @@
 ##'
 ##' @export MuChPoint
 
-MuChPoint=function(Y,Lmax=nrow(Y)/2,N=NULL,cores=1,verbose=TRUE){
+MuChPoint=function(Y,Lmax=nrow(Y)/2,N=NULL,cores=1,verbose=TRUE,cumsum=TRUE){
   ### Verification et param de bases
   ## Verification Y
   if (!is.matrix(Y)){
@@ -237,7 +240,11 @@ MuChPoint=function(Y,Lmax=nrow(Y)/2,N=NULL,cores=1,verbose=TRUE){
     if (verbose){
       cat("\nComputation of Cn[n1,n2]\n")
     }
-    Cn1n2=Compute_Cn1n2(Rij)
+    if (cumsum){
+      Cn1n2=Compute_Cn1n2_cumsum(Rij)
+    }else{
+      Cn1n2=Compute_Cn1n2(Rij)
+    }
     ### Calcul de I_n0(L) (optimise/A paralleliser)
     IL=matrix(0,Lmax+1,n)
     ind=IL
